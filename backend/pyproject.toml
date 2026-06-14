@@ -1,0 +1,10 @@
+[project]
+name = "ai-chat-assistant-backend"
+version = "1.0.0"
+description = "Streaming chat API across OpenAI and Anthropic Claude."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"

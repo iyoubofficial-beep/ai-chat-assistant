@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0b0f17;
+  --color-surface: #131a26;
+  --color-surface-2: #1b2434;
+  --color-border-subtle: #263247;
+  --color-accent: #6366f1;
+  --color-accent-soft: #818cf8;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(60rem 60rem at 80% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
+    radial-gradient(50rem 50rem at -10% 110%, rgba(56, 189, 248, 0.1), transparent 55%),
+    var(--color-canvas);
+  color: #e8edf6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle blinking cursor for the in-progress streamed message. */
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.streaming-caret::after {
+  content: "▋";
+  margin-left: 1px;
+  animation: caret-blink 1s step-end infinite;
+  color: var(--color-accent-soft);
+}
